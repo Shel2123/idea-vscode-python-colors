@@ -34,7 +34,7 @@ Requires IntelliJ IDEA 2026.3+ with the Python plugin, or PyCharm 2026.3+.
    (it paints control-flow keywords, calls and class references).
 2. Download `vscode-python-colors.jar` from [Releases](https://github.com/Shel2123/idea-vscode-python-colors/releases/latest)
    and install it: **Settings | Plugins | ⚙ | Install Plugin from Disk…**
-3. Download `VSCode Dark Python.icls` and import it:
+3. Download `VSCode.Dark.Python.icls` from the same release (or `scheme/` in this repo) and import it:
    **Settings | Editor | Color Scheme | ⚙ | Import Scheme…**, then select it.
 4. Restart the IDE.
 
