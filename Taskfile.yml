@@ -1,0 +1,41 @@
+version: "3"
+
+# IDE paths can be overridden with IDEA_APP, IDEA_CONFIG and IDEA_PLUGINS (see build.sh).
+
+tasks:
+  default:
+    desc: List tasks
+    silent: true
+    cmd: task --list
+
+  build:
+    desc: Build the plugin jar on the current OS
+    cmd: ./build.sh
+
+  install:
+    desc: Build and install into the IDE on the current OS
+    cmd: ./build.sh --install
+
+  build:linux:
+    desc: Build the plugin jar on Linux
+    cmd: TARGET=linux ./build.sh
+
+  build:macos:
+    desc: Build the plugin jar on macOS
+    cmd: TARGET=macos ./build.sh
+
+  install:linux:
+    desc: Build and install into the IDE on Linux
+    cmd: TARGET=linux ./build.sh --install
+
+  install:macos:
+    desc: Build and install into the IDE on macOS
+    cmd: TARGET=macos ./build.sh --install
+
+  scheme:
+    desc: Write Python colors into your "VSCode Dark" scheme (close the IDE first)
+    cmd: ./apply-scheme.py {{.CLI_ARGS}}
+
+  clean:
+    desc: Remove build output
+    cmd: rm -rf build

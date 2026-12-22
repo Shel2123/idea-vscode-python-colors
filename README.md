@@ -51,8 +51,21 @@ No Gradle: the plugin compiles against the jars of an installed IDE with its bun
 ./build.sh --install   # also copies it into the IDE plugins folder
 ```
 
-Defaults are for IntelliJ IDEA 2026.3 on macOS. Point the script at another IDE with
-`IDEA_APP` (bundle `Contents` dir) and `IDEA_CONFIG` (config dir), for example:
+Or with [Task](https://taskfile.dev):
+
+```bash
+task build           # current OS
+task build:linux     # or build:macos
+task install         # build and install; also install:linux / install:macos
+task scheme          # run apply-scheme.py
+```
+
+A platform task must run on that platform: it picks where the IDE, its JDK and plugins are.
+The jar itself is the same for every OS.
+
+Defaults are for IntelliJ IDEA 2026.3 (on Linux, the one installed by Toolbox). Point the build at another IDE
+with `IDEA_APP` (IDE dir, on macOS the bundle's `Contents`), `IDEA_CONFIG` (config dir) and, if it is not in the
+standard place, `IDEA_PLUGINS` (user plugins dir), for example:
 
 ```bash
 IDEA_APP="/Applications/PyCharm.app/Contents" \

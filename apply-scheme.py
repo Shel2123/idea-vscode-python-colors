@@ -5,12 +5,19 @@ Writes overrides into the user overlay scheme (only keys whose color differs fro
 Keeps a .bak copy next to the scheme. Safe to run repeatedly.
 Usage: ./apply-scheme.py [path/to/scheme.icls]
 """
+import os
 import shutil
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SCHEME = Path.home() / "Library/Application Support/JetBrains/IntelliJIdea2026.3/colors/_@user_VSCode Dark.icls"
+if sys.platform == "darwin":
+    CONFIG_ROOT = Path.home() / "Library/Application Support"
+else:
+    CONFIG_ROOT = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+
+IDEA_CONFIG = Path(os.environ.get("IDEA_CONFIG") or CONFIG_ROOT / "JetBrains/IntelliJIdea2026.3")
+SCHEME = IDEA_CONFIG / "colors/_@user_VSCode Dark.icls"
 
 # key -> (foreground, font_type) ; font_type: 0 plain, 1 bold, 2 italic
 OVERRIDES = {
