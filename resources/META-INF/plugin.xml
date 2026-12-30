@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>io.github.shel2123.vscode-python-colors</id>
     <name>VS Code Python Colors</name>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <vendor url="https://github.com/Shel2123/idea-vscode-python-colors">Shel2123</vendor>
     <description><![CDATA[
         Python highlighting the way VS Code (Pylance / Pyrefly) does it:
