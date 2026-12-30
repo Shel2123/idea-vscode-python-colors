@@ -10,6 +10,7 @@
               <code>X: TypeAlias = ...</code>) and typing special forms (<code>Annotated</code>, <code>Optional</code>, ...)</li>
           <li>ALL_CAPS constants</li>
           <li>module-level variables and attributes</li>
+          <li>path parameters in router prefixes and route decorators (<code>@app.get("/users/{user_id}")</code>)</li>
         </ul>
         Colors are editable in Settings | Editor | Color Scheme | Python (VS Code extras).
     ]]></description>

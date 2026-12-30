@@ -20,13 +20,15 @@ public final class VsCodePyColorSettingsPage implements ColorSettingsPage {
         new AttributesDescriptor("Constant (ALL_CAPS)", VsCodePyAnnotator.CONSTANT),
         new AttributesDescriptor("'type' keyword", VsCodePyAnnotator.TYPE_KEYWORD),
         new AttributesDescriptor("Variable / attribute", VsCodePyAnnotator.VARIABLE),
+        new AttributesDescriptor("Route path parameter", VsCodePyAnnotator.PATH_PARAMETER),
     };
 
     private static final Map<String, TextAttributesKey> TAGS = Map.of(
             "alias", VsCodePyAnnotator.TYPE_ALIAS,
             "const", VsCodePyAnnotator.CONSTANT,
             "kw", VsCodePyAnnotator.TYPE_KEYWORD,
-            "var", VsCodePyAnnotator.VARIABLE);
+            "var", VsCodePyAnnotator.VARIABLE,
+            "path", VsCodePyAnnotator.PATH_PARAMETER);
 
     @Override
     public @Nullable Icon getIcon() {
@@ -48,6 +50,7 @@ public final class VsCodePyColorSettingsPage implements ColorSettingsPage {
                 <var>app</var> = <var>settings</var>.<var>debug</var>
 
 
+                @app.get("/users/<path>{user_id}</path>")
                 def get(user_id: <alias>UserId</alias>) -> int:
                     return min(user_id, <const>MAX_USERS</const>)
                 """;

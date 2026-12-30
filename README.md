@@ -20,6 +20,7 @@ It has two parts:
 | `MAX_USERS`, `API_KEY` (ALL_CAPS, 2+ chars) | bold `#4FC1FF` |
 | module-level variables, attributes, parameter usages | `#94DBFD` |
 | `type` keyword in `type X = ...` | keyword blue `#569CD6` |
+| `{user_id}` in route decorators and router prefixes: `@app.get("/users/{user_id}")`, `APIRouter(prefix="/users/{user_id}")` | keyword blue `#569CD6` |
 
 Aliases are detected from syntax and imports, so they work even when reference resolution is delegated
 to an external type engine (e.g. Pyrefly).
